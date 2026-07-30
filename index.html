@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Etch a Sketch</title>
+    <style>
+        body {
+            width: 850px;
+            margin: 0;
+            font-size: 20px;
+            background-color: rgb(30, 10, 49);
+            color: whitesmoke;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+        }
+
+        #cont {
+            width:800px;
+            height: 800px;
+            margin-left: 10px;
+            border: 1px solid;
+            border-collapse: collapse;
+        }
+
+        #scelta {
+            margin: auto;
+            width: 300px;
+            margin-bottom: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Etch a Sketch</h1>
+
+    <p id="scelta">Scegli la grandezza della tavola(Massimo 250):<br>
+    <input type="number" id="txt" onclick="this.value=''">
+    <button onclick="cambia()">CAMBIA</button>
+    </p>
+
+    <table id="cont">
+    </table>
+
+    <script>
+        function tabella(_num) {
+            let cont = document.getElementById("cont");
+            cont.replaceChildren();
+            let mis = (800 / _num) + "px";
+            for (let i = 0; i < _num; i++) {
+                let tr = document.createElement("tr");
+                for (let j = 0; j < _num; j++) {
+                    let td = document.createElement("td");
+                    td.style.width = mis;
+                    td.style.height = mis;
+                    td.addEventListener("mouseover", sopra);
+                    tr.append(td);
+                }
+                cont.append(tr);
+            }
+        }
+        tabella(16);
+
+        function sopra(e) {
+            const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+            e.target.style.backgroundColor = randomColor;
+        }
+
+        function cambia() {
+            let num = +document.getElementById("txt").value;
+            if (num > 1 && num <= 250) {
+                tabella(num);
+            } else {
+                alert("Numero invalido!!!");
+            }
+        }
+    </script>
+</body>
+
+</html>
